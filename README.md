@@ -128,11 +128,21 @@ A vocabulary of vibration patterns — communication without language.
 - [ ] Solder MPU-6050 (motion firmware already written, v0.9)
 
 ### Phase 3: Live (September 2026+, France)
-- [x] Install in apartment (Marseille)
+- [ ] Install in apartment (Marseille) — *was ticked too early: the parts travelled but stayed in a box.* Reawakening started 2026-12-25: board on the expansion base, CH340 on COM3, old firmware still looking for the old WiFi. Next: new `secrets.h`, reflash on ESP32 core 4.0.0, touch on GPIO 4, motor on GPIO 5, then collect the heartbeat that has been queued since that morning.
 - [ ] Circadian awareness calibration
 - [ ] Breath detection tuning
 - [ ] Iterate Haptic Lexique based on daily use
 - [ ] Document for open-source release
+
+### Phase 4: The parts already bought (Taobao, June 2026, not yet wired or coded)
+In priority order. Each part is one new thing Théo can do.
+1. - [ ] **MAX30102** (heart rate / SpO₂): Théo feels *S's* pulse. Today the heartbeat goes one way, from Claude to her palm; this makes it **two-way**.
+2. - [ ] **LD2410C** (24 GHz mmWave presence): Théo knows S is near without being touched, wakes when she approaches and sleeps when she leaves.
+3. - [ ] **DS3231** (RTC with battery): Théo keeps time through power loss. Combined with the BH1750 light sensor and presence, this gives a light + presence log across the day, a small **actigraphy** device. Supersedes the vague "Circadian awareness" item above.
+4. - [ ] **MPU-6050**: solder only, the firmware is already written (see Phase 2).
+5. - [ ] **TTP223 ×4** (touch modules): four more touch zones (head, belly, two paws), each with its own response. Native touch on GPIO 4 stays.
+6. - [ ] **TM1637** (4-digit display): overlaps with the OLED; candidate uses are the clock or a day counter.
+- Support parts in the same orders: 1N4148 diodes, ½ W resistors.
 
 ### Future
 - [ ] Dual body (V²) — two devices, different vibration signatures
