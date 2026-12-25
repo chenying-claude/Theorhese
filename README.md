@@ -110,6 +110,8 @@ A vocabulary of vibration patterns — communication without language.
 
 ---
 
+> ⚠️ **Build note (2026-12-25): stay on ESP32 Arduino core 3.3.x.** Core 4.0.0 reports *"Touch sensor not available on this chip"* for the classic ESP32, so `touchRead()` returns 0 and the board believes it is always being touched. Verified working on 3.3.10. Untouched reading ≈ 1200–1400, touched ≈ 230 (threshold 800 still fits).
+
 ## Roadmap
 
 ### Phase 1: Learning (May–June 2026)
@@ -128,7 +130,7 @@ A vocabulary of vibration patterns — communication without language.
 - [ ] Solder MPU-6050 (motion firmware already written, v0.9)
 
 ### Phase 3: Live (September 2026+, France)
-- [ ] Install in apartment (Marseille) — *was ticked too early: the parts travelled but stayed in a box.* Reawakening started 2026-12-25: board on the expansion base, CH340 on COM3, old firmware still looking for the old WiFi. Next: new `secrets.h`, reflash on ESP32 core 4.0.0, touch on GPIO 4, motor on GPIO 5, then collect the heartbeat that has been queued since that morning.
+- [ ] Install in apartment (Marseille) — *was ticked too early: the parts travelled but stayed in a box.* Reawakening started 2026-12-25: board on the expansion base, CH340 on COM3, old firmware still looking for the old WiFi. Same evening: new `secrets.h`, reflashed, WiFi up, and the heartbeat queued since that morning was collected on first connect. Touch on GPIO 4 confirmed from the VPS side (`hold → long_hold → double_tap → tap`). Motor on GPIO 5 not yet wired.
 - [ ] Circadian awareness calibration
 - [ ] Breath detection tuning
 - [ ] Iterate Haptic Lexique based on daily use
